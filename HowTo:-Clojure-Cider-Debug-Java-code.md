@@ -17,4 +17,4 @@ This command will generate a project with all deps which then could be imported 
 4. Open a file from your project and call `lsp-java-enable`. This command will start Eclipse JDT server which will download all of the project sources.
 5. Call `dap-debug` and select `Java Attach configuration` and enter port 1044 (the same port as the port above.).
 6. Now you can open java type with `xref-apropos`, type a Java class name and then you can set breakpoints, go to definitions, find references, etc.
-![Debug cider](https://github.com/yyoncho/dap-mode/blob/develop/screenshots/cider.png)
+![Debug cider](https://github.com/yyoncho/dap-mode/blob/master/screenshots/cider.png)
