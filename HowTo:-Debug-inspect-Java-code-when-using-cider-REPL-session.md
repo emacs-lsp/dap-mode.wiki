@@ -1,5 +1,5 @@
 One of the limitations of Cider is that it does not support debugging Java(or it is not very easy to do so). This page provides information how to do that using `dap-mode`
-As a bonus, it will also enable navigation through java code line finding definitions, references, implementations, etc.
+As a bonus, it will also enable navigation through java code like finding definitions, references, implementations, etc.
 1. Follow the guides on installing `lsp-java` and Java section of `dap-mode`.
 2. Go to the root of your project and do
 ``` bash
