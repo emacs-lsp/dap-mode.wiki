@@ -1,20 +1,22 @@
 One of the limitations of Cider is that it does not support debugging Java(or it is not very easy to do so). This page provides information how to do that using `dap-mode`
 As a bonus, it will also enable navigation through java code like finding definitions, references, implementations, etc.
-1. Follow the guides on installing `lsp-java` and Java section of `dap-mode`.
+## Java code navigation
+1. Follow the guides on installing `lsp-java` and Java section of `dap-mode`. If you are `Spacemacs` user you need to add the following layers `dap`,`lsp`, `(lsp-java :variables java-backend 'lsp)`.
 2. Go to the root of your project and do
 ``` bash
 lein pom
 ```
-This command will generate a project with all deps which then could be imported in `lsp-java` project via the following configuration:
+3. Open a file from your project and do `C-u`- `M-x` - `lsp` which will promp you to select a server to start, select `jdtls` server. Once the server has started(the initialization may take some time since JDT LS is downloading sources) you may call `xref-appropos` and open type a Java Type like `ArrayList` or `PeristentList`. When you are in java file you can inspect documentation, look for class implementations, references and so on.
+4. Invoke `xref-apropos`, type a Java class name and then you can set breakpoints, go to definitions, find references, etc.
+### Implementations of clojure.lang.IReduce
+![Debug cider](https://github.com/yyoncho/dap-mode/blob/master/screenshots/implementations.png)
 
-``` emacs-lisp
-(setq lsp-java--workspace-folders (list "path to your project"))
-```
-3. Configure cider to start nrepl with remote debugging enabled and do `cider-jack-in`
+## Debugging
+1. Configure cider to start nrepl with remote debugging enabled and do `cider-jack-in`
 ```emacs-lisp
 (setenv "JAVA_OPTS" "-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=1044")
 ```
-4. Open a file from your project and call `lsp-java-enable`. This command will start Eclipse JDT server which will download all of the project sources.
-5. Call `dap-debug` and select `Java Attach configuration` and enter port 1044 (the same port as the port above.).
-6. Now you can open java type with `xref-apropos`, type a Java class name and then you can set breakpoints, go to definitions, find references, etc.
-![Debug cider](https://github.com/yyoncho/dap-mode/blob/master/screenshots/cider.png)
+2. Call `dap-debug` and select `Java Attach configuration` and enter port 1044 (the same port as the port above.).
+3. Go to java class and place a breakpoint using `dap-breakpoint-toggle`.
+### Debugging in progress
+![Debug cider](https://github.com/yyoncho/dap-mode/blob/master/screenshots/debug.png)
