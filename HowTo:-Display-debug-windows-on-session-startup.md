@@ -1,7 +1,6 @@
 Here it is a code that can be used to automatically display/hide debug windows.
 
 ```elisp
-
 (defun my/window-visible (b-name)
   "Return whether B-NAME is visible."
   (-> (-compose 'buffer-name 'window-buffer)
@@ -10,7 +9,6 @@ Here it is a code that can be used to automatically display/hide debug windows.
 
 (defun my/show-debug-windows (session)
   "Show debug windows."
-
   (let ((lsp--cur-workspace (dap--debug-session-workspace session)))
     (save-excursion
       ;; display locals
@@ -24,13 +22,12 @@ Here it is a code that can be used to automatically display/hide debug windows.
 
 (defun my/hide-debug-windows (session)
   "Hide debug windows when all debug sessions are dead."
-  (unless (->> session
-               dap--debug-session-workspace
-               dap--get-sessions
-               (-filter 'dap--session-running)
-               first)
-    (kill-buffer dap-ui--sessions-buffer)
-    (kill-buffer dap-ui--locals-buffer)))
+  (unless (-filter 'dap--session-running (dap--get-sessions))
+    (and (get-buffer dap-ui--sessions-buffer)
+         (kill-buffer dap-ui--sessions-buffer))
+    (and (get-buffer dap-ui--locals-buffer)
+         (kill-buffer dap-ui--locals-buffer))))
 
 (add-hook 'dap-terminated-hook 'my/hide-debug-windows)
+
 ```
