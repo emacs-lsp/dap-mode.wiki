@@ -1,1 +1,1 @@
-Welcome to the dap-mode wiki!
+For documentation check the [here](https://emacs-lsp.github.io/dap-mode/).
